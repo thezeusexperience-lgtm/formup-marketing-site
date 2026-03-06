@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FormUp Marketing | Contractor Growth Engine</title>
+  <meta name="description" content="FormUp Marketing helps contractors win more jobs with websites, SEO, review automation, SMS follow-up, and AI phone systems." />
+  <meta property="og:title" content="FormUp Marketing" />
+  <meta property="og:description" content="Stop losing jobs to contractors with better websites." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://formup-marketing-site.vercel.app" />
+  <link rel="canonical" href="https://formup-marketing-site.vercel.app" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e13;
+      --bg2: #111820;
+      --bg-card: #1a2332;
+      --bg-card-hover: #1e2d3d;
+      --primary: #c41e1e;
+      --primary-light: #e63939;
+      --primary-dark: #9a1515;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --text: #e8ecf1;
+      --text2: #93a0ae;
+      --text-muted: #5f6f80;
+      --border: rgba(196, 30, 30, .18);
+      --border-md: rgba(196, 30, 30, .32);
+      --gradient: linear-gradient(135deg, var(--primary), var(--accent));
+      --font-display: 'Outfit', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gradient);z-index:1001}
+    .bg-noise,.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0}
+    .bg-noise{opacity:.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .bg-grid{opacity:.03;background-image:linear-gradient(rgba(196,30,30,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(196,30,30,.18) 1px,transparent 1px);background-size:70px 70px}
+    .container{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+    .reveal{opacity:0;transform:translateY(38px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    .nav{position:fixed;inset:0 0 auto 0;z-index:1000;padding:16px 0;transition:all .35s var(--ease)}
+    .nav.scrolled{background:rgba(10,14,19,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .brand{font-family:var(--font-display);font-weight:800;font-size:1.1rem}
+    .links{display:flex;align-items:center;gap:18px}
+    .links a{color:var(--text2);text-decoration:none;font-family:var(--font-display);font-size:.92rem}
+    .links a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid var(--border-md);color:var(--text);text-decoration:none;transition:.3s}
+    .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .btn.primary{background:var(--gradient);border:none;color:#0d1118;font-weight:700}
+    .btn.primary:hover{box-shadow:0 8px 26px rgba(245,158,11,.28)}
+    .hamb{display:none}
+
+    .hero{padding:140px 0 72px}
+    .hero h1{font-family:var(--font-display);font-size:clamp(2rem,5.8vw,4rem);line-height:1.08;max-width:980px;letter-spacing:-.02em}
+    .hero h1 .italic{font-family:var(--font-serif);font-style:italic;font-weight:400}
+    .hero p{margin-top:16px;max-width:760px;color:var(--text2)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+    .stat,.card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;transition:all .35s var(--ease)}
+    .card:hover,.stat:hover{border-color:var(--border-md);transform:translateY(-5px);background:var(--bg-card-hover)}
+
+    section{padding:88px 0}
+    h2{font-family:var(--font-display);font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.15;margin-bottom:12px}
+    .muted{color:var(--text2)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service{position:relative;overflow:hidden}
+    .service::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gradient);transform:scaleX(0);transform-origin:left;transition:.4s}
+    .service:hover::before{transform:scaleX(1)}
+
+    .pricing .featured{border-color:var(--accent)}
+    .price{font-family:var(--font-display);font-size:2.15rem;font-weight:900}
+    ul{padding-left:18px;color:var(--text2);display:grid;gap:6px}
+
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0}
+    .faq-item b{display:block;margin-bottom:6px}
+
+    .cta{text-align:center;padding:90px 0}
+    .footer{border-top:1px solid var(--border);padding:28px 0;color:var(--text2)}
+
+    @media (max-width:1024px){.grid-3{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:768px){
+      .grid-3,.stats{grid-template-columns:1fr}
+      .hamb{display:inline-flex}
+      .links{display:none}
+      .links.show{display:flex;position:absolute;top:58px;right:18px;flex-direction:column;background:#0f1620;border:1px solid var(--border);border-radius:12px;padding:14px;align-items:flex-start}
+      .hero{padding-top:122px}
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress" class="scroll-progress"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-grid"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <div class="brand">FormUp Marketing</div>
+      <button class="btn hamb" id="hamb">☰</button>
+      <nav class="links" id="links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn primary" href="#pricing">Get Started</a>
+        <a href="tel:+18562708933">(856) 270-8933</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1 class="reveal">Stop Losing Jobs to Contractors With <span class="italic">Better Websites</span></h1>
+    <p class="reveal">We build your website, write your content, answer your phones, and get you more 5-star reviews. Starting at $247/month. No contracts.</p>
+    <div class="hero-actions reveal"><a class="btn primary" href="#pricing">See What We Build For You — Free</a><a class="btn" href="tel:+18562708933">Call (856) 270-8933</a></div>
+    <div class="stats reveal">
+      <div class="stat"><b>43+ Years in Construction</b></div>
+      <div class="stat"><b>2,167+ Projects</b></div>
+      <div class="stat"><b>98% Client Retention</b></div>
+      <div class="stat"><b>48-Hour Setup</b></div>
+    </div>
+  </section>
+
+  <section class="container reveal"><h2>Your Customers Are Googling You Right Now</h2><p class="muted">If they find a dead website, no reviews, or a voicemail — they call the next guy.</p></section>
+
+  <section id="services" class="container">
+    <h2 class="reveal">What We Handle For You</h2>
+    <div class="grid-3">
+      <div class="card service reveal">Professional Website</div><div class="card service reveal">SEO Content</div><div class="card service reveal">Review Automation</div>
+      <div class="card service reveal">SMS Lead Follow-Up</div><div class="card service reveal">AI Phone Receptionist</div><div class="card service reveal">SEO Tracking</div>
+    </div>
+  </section>
+
+  <section id="pricing" class="container pricing">
+    <h2 class="reveal">Simple Monthly Plans</h2>
+    <div class="grid-3">
+      <article class="card reveal"><h3>Starter</h3><div class="price">$247/mo</div><ul><li>Professional website</li><li>1 SEO blog post/week</li><li>Google review automation</li><li>SEO tracking dashboard</li><li>Monday.com CRM board</li><li>Monthly SEO report</li></ul><p style="margin-top:12px"><a class="btn" href="#" onclick="startPlan('starter');return false;">Get Started</a></p></article>
+      <article class="card featured reveal"><h3>Pro <span style="color:var(--accent);font-size:.85rem">Most Popular</span></h3><div class="price">$447/mo</div><ul><li>Everything in Starter</li><li>2 blogs per week</li><li>Location pages for every town</li><li>Full SMS follow-up automation</li><li>Google Business Profile posts weekly</li><li>FREE FormUp app access</li></ul><p style="margin-top:12px"><a class="btn primary" href="#" onclick="startPlan('pro');return false;">Start Pro</a></p></article>
+      <article class="card reveal"><h3>Elite</h3><div class="price">$747/mo</div><ul><li>Everything in Pro</li><li>Phantom Workforce AI receptionist 24/7</li><li>Google Ads setup</li><li>Monthly competitor analysis</li><li>3 blogs/week + monthly newsletter</li><li>Dedicated Telegram channel + priority support</li></ul><p style="margin-top:12px"><a class="btn" href="mailto:formupmarketing@gmail.com?subject=FormUp%20Elite%20Plan%20Inquiry">Contact Us</a></p></article>
+    </div>
+  </section>
+
+  <section class="container"><h2 class="reveal">Case Study: Patrick Breen Masonry and Concrete</h2><p class="muted reveal">From no online presence to ranking for stamped concrete keywords, 2,167+ projects, 4.9-star Google rating, AI answering calls 24/7.</p></section>
+
+  <section id="how" class="container"><h2 class="reveal">How It Works</h2><div class="grid-3"><div class="card reveal">Tell us about your business</div><div class="card reveal">We build everything in 48 hours</div><div class="card reveal">You start getting leads</div></div><div class="card reveal" style="margin-top:16px">We handle the marketing, you handle the work</div></section>
+
+  <section id="faq" class="container"><h2 class="reveal">FAQ</h2>
+    <div class="faq-item reveal"><b>Do I need to do anything?</b><p class="muted">Just answer leads and approve content when needed.</p></div>
+    <div class="faq-item reveal"><b>Is there a contract?</b><p class="muted">No long-term contracts.</p></div>
+    <div class="faq-item reveal"><b>How fast will I see results?</b><p class="muted">Most contractors see noticeable gains in weeks.</p></div>
+    <div class="faq-item reveal"><b>What if I already have a website?</b><p class="muted">We can rebuild or optimize your current site.</p></div>
+    <div class="faq-item reveal"><b>What is the AI phone receptionist?</b><p class="muted">A 24/7 AI that answers, qualifies, and routes calls.</p></div>
+    <div class="faq-item reveal"><b>Can I upgrade later?</b><p class="muted">Yes — upgrade any time.</p></div>
+  </section>
+
+  <section class="cta container reveal"><h2>Ready to Get More Jobs?</h2><p class="muted">Most contractors are one Google search away from their next customer. Let us make sure they find you.</p><p style="margin-top:14px"><a class="btn primary" href="#pricing">Get Your Free Preview</a> <a class="btn" href="tel:+18562708933">(856) 270-8933</a></p></section>
+
+  <footer class="footer"><div class="container">FormUp Marketing · (856) 270-8933 · formupmarketing@gmail.com<br/>© 2026 FormUp Marketing</div></footer>
+
+  <script>
+    const SQUARE_LINKS = {
+      starter: 'https://square.link/u/REPLACE_STARTER',
+      pro: 'https://square.link/u/REPLACE_PRO',
+      elite: 'https://square.link/u/REPLACE_ELITE'
+    };
+    function startPlan(plan){
+      const url = SQUARE_LINKS[plan];
+      if(!url || url.includes('REPLACE_')) return alert('Square link not set for '+plan);
+      location.href = url;
+    }
+
+    const nav = document.getElementById('nav');
+    const progress = document.getElementById('scrollProgress');
+    addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', scrollY > 30);
+      const s = document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (s / h * 100) + '%';
+    });
+
+    document.getElementById('hamb').onclick = () => document.getElementById('links').classList.toggle('show');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

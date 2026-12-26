@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/consultation", "destination": "/#start", "permanent": false },
+    { "source": "/consultation.html", "destination": "/#start", "permanent": false },
+    { "source": "/Locations/:path*", "destination": "/", "permanent": false },
+    { "source": "/locations/:path*", "destination": "/", "permanent": false },
+    { "source": "/industries/:path*", "destination": "/#trades", "permanent": false },
+    { "source": "/blog/:path*", "destination": "/", "permanent": false },
+    { "source": "/formup_weekly_blog_cron.sql", "destination": "/", "permanent": false }
+  ]
+}

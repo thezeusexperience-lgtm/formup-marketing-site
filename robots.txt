@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://formupmarketing.com/sitemap.xml
+Sitemap: https://formup-marketing-site.vercel.app/sitemap.xml
